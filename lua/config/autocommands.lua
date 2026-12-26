@@ -16,6 +16,7 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
   pattern = { "*" },
   callback = function(_)
     vim.cmd.setlocal "nonumber"
+    -- BUG: this may be what's causing the sign columns to randomly disappear
     vim.wo.signcolumn = "no"
     set_terminal_keymaps()
   end,

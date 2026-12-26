@@ -60,8 +60,10 @@ return {
 
   {
     "csmhowitzer/auto_cwd",
+    lazy = false,
     -- event = "VeryLazy",
     config = function()
+      require "auto_cwd.detector"
       require("auto_cwd").setup {
         enabled_languages = { "csharp", "golang", "frontend", "gdscript" },
         fallback_to_git = true,
