@@ -69,6 +69,18 @@ return {
           chat = {
             adapter = "ollama",
             -- adapter = "copilot",
+            tools = {
+              opts = {
+                default_tools = { "agent", "web_search", "fetch_webpage" },
+              },
+            },
+            opts = {
+              -- trim history before it overflows num_ctx
+              context_management = {
+                editing = { trigger = 20000 },
+                compaction = { trigger = 26000 },
+              },
+            },
             keymaps = {
               send = {
                 modes = { n = "<C-s>", i = "<C-s>" },
@@ -80,6 +92,8 @@ return {
               },
             },
           },
+          cmd = { adapter = "ollama" },
+          background = { adapter = { name = "ollama", model = "qwen4-agent" } },
           inline = {
             adapter = "ollama",
             -- adapter = "copilot",
