@@ -30,9 +30,10 @@ return {
   {
     "kkoomen/vim-doge",
     event = "BufReadPost",
-    opts = {
-      doge_enable_mappings = false, -- disable default mappings
-    },
+    build = ":call doge#install()",
+    init = function()
+      vim.g.doge_enable_mappings = 0 -- disable default mappings
+    end,
   },
 
   -- align text vertically
