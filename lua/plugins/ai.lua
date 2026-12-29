@@ -52,14 +52,17 @@ return {
                   url = "http://127.0.0.1:11434", -- change if remote
                 },
                 schema = {
-                  model = {
-                    default = "qwen4-agent",
-                    other = "qwen3.6:27b",
-                    faster = "qwen3.5:9b",
-                  },
-                  num_ctx = {
-                    default = 32768, -- raise from Ollama's default 2048/4096
-                  },
+                  model = { default = "qwen4-agent" },
+                  num_ctx = { default = 32768 },
+                },
+              })
+            end,
+            ollama_summary = function()
+              return require("codecompanion.adapters").extend("ollama", {
+                schema = {
+                  model = { default = "qwen4-agent" },
+                  num_ctx = { default = 32768 },
+                  think = { default = false },
                 },
               })
             end,
@@ -77,8 +80,8 @@ return {
             opts = {
               -- trim history before it overflows num_ctx
               context_management = {
-                editing = { trigger = 20000 },
-                compaction = { trigger = 26000 },
+                editing = { trigger = 18000 },
+                compaction = { trigger = 22000, adapter = "ollama_summary" },
               },
             },
             keymaps = {

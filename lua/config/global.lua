@@ -149,8 +149,9 @@ vim.cmd [[cab cc CodeCompanion]]
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "both"
 
--- session save
-vim.o.sessionoptions = "buffers,curdir,folds,options,tabpages,resize"
+-- session save, options has been removed
+vim.o.sessionoptions = "buffers,curdir,folds,tabpages,resize"
+vim.opt.sessionoptions:remove "options"
 
 -- fixes changing every file I open for git commits
 -- vim.opt.fixendofline = false
